@@ -23,8 +23,8 @@ dialog h2{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:2
 <style>
 html:root{--bg:#0b0909;--card:#1c1615;--line:#3a2b27}
 html{background:#0b0909}
-html body{background:transparent}
-body::before,body::after{content:"";position:fixed;left:0;right:0;pointer-events:none;z-index:-1}
+html body{background:transparent;position:relative;isolation:isolate}
+body::before,body::after{content:"";position:absolute;left:0;right:0;pointer-events:none;z-index:-1}
 /* telones y luz de la pantalla */
 body::before{top:0;bottom:0;background:
  linear-gradient(90deg,transparent max(10px,calc(50% - 545px)),#0b0909 0,#0b0909 calc(100% - max(10px,calc(50% - 545px))),transparent 0) ,

@@ -1,0 +1,36 @@
+name: Leer Letterboxd
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 */3 * * *"
+permissions:
+  contents: write
+jobs:
+  rss:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Actualizar rss.json
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, xml.etree.ElementTree as ET
+          req = urllib.request.Request("https://letterboxd.com/kbcx/rss/", headers={"User-Agent": "Mozilla/5.0 (calendario personal)"})
+          xml = urllib.request.urlopen(req, timeout=30).read()
+          old = json.load(open("rss.json", encoding="utf-8")) if os.path.exists("rss.json") else []
+          rows = {(r["n"], r["y"], r["d"]): r for r in old}
+          for item in ET.fromstring(xml).iter("item"):
+              v = {c.tag.split("}")[-1]: (c.text or "") for c in item}
+              if not v.get("watchedDate") or not v.get("filmTitle"):
+                  continue
+              row = {"n": v["filmTitle"], "y": v.get("filmYear", ""), "d": v["watchedDate"],
+                     "r": float(v.get("memberRating") or 0), "re": v.get("rewatch") == "Yes",
+                     "u": v.get("link", ""), "v": ""}
+              rows[(row["n"], row["y"], row["d"])] = row
+          json.dump(sorted(rows.values(), key=lambda r: r["d"]), open("rss.json", "w", encoding="utf-8"), ensure_ascii=False)
+          PY
+      - name: Guardar cambios
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add rss.json
+          git diff --cached --quiet || (git commit -m "Actualizar diario" && git push)

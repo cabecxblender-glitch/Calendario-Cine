@@ -164,4 +164,13 @@ const key=f=>f.n+'|'+f.y+'|'+f.d,seen=new Set(D.map(key)),news=(await r.json()).
 if(news.length){localStorage.setItem('diario',JSON.stringify(D.concat(news)));location.reload()}}catch(e){}}
 sync();
 posters();
+</script><div id="hov" aria-hidden="true" style="position:fixed;top:0;bottom:0;left:max(10px,calc(50% - 545px));right:max(10px,calc(50% - 545px));z-index:-1;pointer-events:none;opacity:0;transition:opacity .4s;background-position:center;background-size:cover"></div>
+<script>
+(()=>{const cache={},layer=$('hov');let current='';
+async function backdrop(f){const k=f.n+'|'+f.y;if(k in cache)return cache[k];
+for(const year of ['&primary_release_year='+encodeURIComponent(f.y),'']){const r=await fetch('https://api.themoviedb.org/3/search/movie?api_key='+TMDB_KEY+'&query='+encodeURIComponent(f.n)+year);if(!r.ok)return '';const m=(await r.json()).results[0];if(m)return cache[k]=m.backdrop_path||''}return cache[k]=''}
+$('g').addEventListener('pointerover',async e=>{if(e.pointerType!='mouse')return;const po=e.target.closest('button.d')?.querySelector('.po'),f=po&&D.find(x=>x.n==po.title);
+if(!f){current='';layer.style.opacity=0;return}current=f.n;try{const path=await backdrop(f);if(!path||current!=f.n)return;
+layer.style.backgroundImage='linear-gradient(#0007,#000a),url("https://image.tmdb.org/t/p/w1280'+path+'")';layer.style.opacity=1}catch(x){}});
+$('g').addEventListener('pointerleave',()=>{current='';layer.style.opacity=0})})();
 </script></body></html>

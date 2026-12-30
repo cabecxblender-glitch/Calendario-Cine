@@ -1,0 +1,176 @@
+<!doctype html><html lang="es"><style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
+html:root{--bg:#100b0f;--card:#1f171d;--ink:#f7efe4;--mut:#b7a6ab;--acc:#ffc65c;--line:#3b2a33;color-scheme:dark}
+body{background:radial-gradient(ellipse 90% 420px at 50% 0,#6b1426 0,transparent 100%) no-repeat,var(--bg);min-height:100vh}
+main{max-width:1080px}
+h1{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:clamp(2.4rem,8vw,4.8rem);letter-spacing:.04em;text-transform:uppercase;text-align:center;color:var(--acc);text-shadow:0 0 28px #ffb23c66}
+#c,#intro,main>p{text-align:center}
+nav{justify-content:center}
+button,select,label.btn{border-radius:99px;padding:8px 18px;transition:.2s}
+button:not(.d):not(:disabled):hover,label.btn:hover{background:var(--acc);color:#1b1014;border-color:var(--acc)}
+.g{gap:clamp(3px,1vw,10px)}
+.g>b{font-family:"Bebas Neue",Impact,sans-serif;font-size:1.3rem;letter-spacing:.1em;color:var(--acc);border-bottom:2px dotted var(--line)}
+button.d{border-radius:10px;padding:4px;transition:transform .2s,box-shadow .2s}
+button.d:not(.v):hover{transform:translateY(-5px) scale(1.04);box-shadow:0 12px 26px #000c,0 0 0 2px var(--acc);position:relative;z-index:2}
+.d.v{background:#ffffff08;border-color:transparent}
+.d small{color:var(--mut);padding:0 2px 2px}
+.po{border-radius:7px}
+dialog{border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 24px 70px #000c}
+dialog h2{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:2rem;letter-spacing:.04em;color:var(--acc)}
+.f>.po{box-shadow:0 8px 20px #0009}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style>
+html:root{--bg:#0b0909;--card:#1c1615;--line:#3a2b27}
+html{background:#0b0909}
+html body{background:transparent;position:relative;isolation:isolate}
+body::before,body::after{content:"";position:absolute;left:0;right:0;pointer-events:none;z-index:-1}
+/* telones y luz de la pantalla */
+body::before{top:0;bottom:0;background:
+ linear-gradient(90deg,transparent max(10px,calc(50% - 545px)),#0b0909 0,#0b0909 calc(100% - max(10px,calc(50% - 545px))),transparent 0) ,
+ repeating-linear-gradient(90deg,#3d0508 0,#9c1620 22px,#5a090f 38px,#2a0305 52px);
+ box-shadow:inset 0 0 120px 30px #000}
+/* butacas */
+body::after{bottom:0;height:92px;opacity:.9;background:
+ radial-gradient(ellipse 26px 34px at 50% 100%,#7d1119 96%,transparent) 0 100%/64px 62px repeat-x,
+ radial-gradient(ellipse 22px 30px at 50% 100%,#4a090e 96%,transparent) 32px calc(100% - 42px)/56px 50px repeat-x}
+main{position:relative;padding-bottom:130px;background:radial-gradient(ellipse 60% 380px at 50% 0,#fff1d02e,transparent)}
+</style>
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mi calendario de cine</title>
+<meta name="claude:search" content="Calendario de películas vistas, a partir de un diario de cine. Se navega por meses, se abre cada día para ver notas y reseñas y se añaden fotos de recuerdo. Cada película tiene un póster tipográfico propio.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9ecf5;--card:#fff;--ink:#1d1b3a;--mut:#62607d;--acc:#4b3fd1;--line:#c9cde0;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#17152b;--card:#232040;--ink:#eeedf8;--mut:#a9a6c6;--acc:#a89dff;--line:#3a3660;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#17152b;--card:#232040;--ink:#eeedf8;--mut:#a9a6c6;--acc:#a89dff;--line:#3a3660;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Bricolage Grotesque",system-ui,sans-serif}
+main{max-width:1000px;margin:auto;padding:20px 10px}
+h1{font-size:clamp(2rem,7vw,3.6rem);line-height:1;margin:0 0 4px;font-weight:800}h1::first-letter{text-transform:uppercase}
+p{margin:4px 0}.mut{color:var(--mut)}
+nav{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}
+button,select,label.btn{font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:7px 12px;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc)}
+.g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.g>b{text-align:center;color:var(--mut);font-weight:400}
+.d{aspect-ratio:2/3.3;padding:2px;display:flex;flex-direction:column;text-align:left;min-width:0;overflow:hidden;border-radius:4px}
+.d.v{background:none;border-color:var(--line);opacity:.55}
+.d small{display:flex;justify-content:space-between}
+.pw{flex:1;position:relative;min-height:0}.pw .po{position:absolute;inset:0}
+.po{position:relative;isolation:isolate;container-type:inline-size;overflow:hidden;border-radius:3px;background:hsl(var(--h) 55% 24%);color:#fff;display:flex;align-items:flex-end;padding:7px}
+.po::before{content:"";position:absolute;background:hsl(var(--h2) 85% 63%)}
+.s0::before{width:75cqw;height:75cqw;border-radius:50%;top:12cqw;right:-18cqw}
+.s1::before{inset:0 0 auto;height:55%;background:repeating-linear-gradient(115deg,hsl(var(--h2) 85% 63%) 0 9cqw,transparent 9cqw 20cqw)}
+.s2::before{width:70cqw;height:70cqw;left:15cqw;top:18cqw;transform:rotate(45deg)}
+.s3::before{width:64cqw;height:90cqw;left:18cqw;top:10cqw;border-radius:50cqw 50cqw 0 0}
+.po img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.po span{position:relative;font-weight:800;font-size:15cqw;line-height:1;overflow-wrap:anywhere;text-shadow:0 1px 4px #000;max-height:100%;overflow:hidden}
+dialog{background:var(--card);color:var(--ink);border:0;border-radius:10px;width:min(560px,94vw);max-height:88vh;padding:16px}
+dialog::backdrop{background:#0b0920cc}
+.f{display:grid;grid-template-columns:100px 1fr;gap:12px;margin:14px 0}.f>.po{width:100px;height:150px;align-self:start}
+.f>div{min-width:0;overflow-wrap:anywhere}
+.ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin:10px 0}
+.ph img{width:100%;border-radius:4px;display:block}
+@media(max-width:600px){.pw .po span{display:none}}
+</style><style id="amb"></style></head><body><main>
+<h1 id="t"></h1><p class="mut" id="c"></p>
+<p id="intro">Carga el ZIP que descargas en Letterboxd (Settings, Data, Export your data) o su archivo diary.csv. Tu diario se queda en tu navegador.</p>
+<p><label class="btn">Cargar mi Letterboxd<input id="imp" type="file" accept=".zip,.csv" style="position:absolute;opacity:0;width:1px"></label> <span id="err" role="alert"></span></p>
+<nav><button id="a" aria-label="Mes anterior">Anterior</button><select id="m" aria-label="Ir a un mes"></select><button id="n" aria-label="Mes siguiente">Siguiente</button></nav>
+<div class="g" id="g"></div>
+<p class="mut">Toca un día para ver tus pelis o añadir fotos. Las fotos y pósters que añadas se guardan solo en este navegador.</p>
+<footer class="mut" style="font-size:13px;border-top:1px solid var(--line);padding-top:12px">
+<p><img src="tmdb.svg" alt="TMDB" width="90" onerror="this.remove()"></p>
+<p>Datos e imágenes de <a href="https://www.themoviedb.org" style="color:var(--acc)">TMDB</a>. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+<p>Proyecto personal sin ánimo de lucro. Los pósters, imágenes, títulos y marcas pertenecen a sus respectivos titulares. Esta web no está afiliada a Letterboxd, Spotify ni a ningún estudio.</p>
+<p>Privacidad: el diario y las fotos que cargues se guardan en tu navegador. Para buscar imágenes se envían los títulos a TMDB, y los servidores externos que usa la página (como TMDB, Google Fonts o GitHub) reciben tu dirección IP.</p>
+<p>Si eres titular de algún contenido y quieres que se retire, escribe a <b>cabecx.blender@gmail.com</b>.</p>
+</footer>
+</main><dialog id="x"></dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+let D=[];try{D=JSON.parse(localStorage.getItem('diario'))||[]}catch(e){}
+const $=i=>document.getElementById(i),E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const by={};D.forEach(f=>(by[f.d]=by[f.d]||[]).push(f));
+// Pega entre las comillas tu clave de API de TMDB (la corta, "API Key")
+const TMDB_KEY='https://tmdb-calendario.cabecx-blender.workers.dev/';
+let tm={};try{tm=JSON.parse(localStorage.getItem('tmdb'))||{}}catch(e){}
+async function posters(){if(!TMDB_KEY||TMDB_KEY.length<10)return;let n=0;for(const f of D){const k=f.n+'|'+f.y;if(k in tm)continue;try{let path='';for(const year of ['&primary_release_year='+encodeURIComponent(f.y),'']){const r=await fetch('https://api.themoviedb.org/3/search/movie?api_key='+TMDB_KEY+'&query='+encodeURIComponent(f.n)+year);if(!r.ok)throw r.status;path=(await r.json()).results[0]?.poster_path||'';if(path)break}tm[k]=path}catch(e){$('err').textContent='No se han podido cargar los pósters de TMDB. Revisa la clave y la conexión.';break}if(++n%8==0)draw()}try{localStorage.setItem('tmdb',JSON.stringify(tm))}catch(e){}draw()}
+let ambN=0;
+async function ambient(f){const n=++ambN,x=$('x'),bg=$('amb');bg.textContent='';['--card','--ink','--mut','--acc','--line'].forEach(v=>x.style.removeProperty(v));
+if(!f||!TMDB_KEY||TMDB_KEY.length<10)return;try{let path='';for(const year of ['&primary_release_year='+encodeURIComponent(f.y),'']){const r=await fetch('https://api.themoviedb.org/3/search/movie?api_key='+TMDB_KEY+'&query='+encodeURIComponent(f.n)+year);if(!r.ok)return;const m=(await r.json()).results[0];path=m&&m.backdrop_path||'';if(m)break}
+if(!path||n!=ambN)return;const url='https://image.tmdb.org/t/p/w1280'+path;bg.textContent='dialog::backdrop{background:linear-gradient(#0004,#0008),url("'+url+'") center/cover}';
+const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{if(n!=ambN)return;const c=E('canvas');c.width=c.height=24;const g=c.getContext('2d');g.drawImage(im,0,0,24,24);const d=g.getImageData(0,0,24,24).data;let R=0,G=0,B=0,W=0;
+for(let i=0;i<d.length;i+=4){const w=Math.max(d[i],d[i+1],d[i+2])-Math.min(d[i],d[i+1],d[i+2])+1;R+=d[i]*w;G+=d[i+1]*w;B+=d[i+2]*w;W+=w}R/=W;G/=W;B/=W;
+const h=Math.round(Math.atan2(Math.sqrt(3)*(G-B),2*R-G-B)*180/Math.PI);
+for(const [v,c2] of [['--card','hsl('+h+' 50% 13% / .94)'],['--ink','#fff'],['--mut','hsl('+h+' 30% 80%)'],['--acc','hsl('+h+' 90% 72%)'],['--line','hsl('+h+' 40% 35%)']])x.style.setProperty(v,c2)};im.src=url+'?c'}catch(e){}}
+function poster(f){let h=0;for(const c of f.n)h=(h*31+c.charCodeAt(0))>>>0;const p=E('div','po s'+h%4);p.style.setProperty('--h',h%360);p.style.setProperty('--h2',(h%360+150)%360);p.title=f.n;const k=f.n+'|'+f.y,u=cust[k]||(tm[k]?'https://image.tmdb.org/t/p/w342'+tm[k]:'');if(u){const im=E('img');im.src=u;im.alt=f.n;p.className='po';p.append(im)}else p.append(E('span',0,f.n));return p}
+function picker(text,many,fn){const l=E('label','btn',text),n=E('input');n.type='file';n.accept='image/*';n.multiple=many;n.style.cssText='position:absolute;opacity:0;width:1px';n.onchange=()=>fn([...n.files]);l.append(n);return l}
+async function shrink(file,max){const b=await createImageBitmap(file),k=Math.min(1,max/Math.max(b.width,b.height)),c=E('canvas');c.width=b.width*k;c.height=b.height*k;c.getContext('2d').drawImage(b,0,0,c.width,c.height);return new Promise((o,k)=>c.toBlob(b=>b?o(b):k(),'image/jpeg',.85))}
+async function add({blob,...p}){const a=await assets.upload(blob),id=crypto.randomUUID(),row={...p,id,asset:a.id};await cloud.doc('media/'+id).set(row);items.push({...row,src:'/_blob/'+a.id})}
+async function drop(p){await cloud.doc('media/'+p.id).delete();items=items.filter(q=>q!==p);try{await assets.delete(p.asset)}catch(e){}}
+let has=new Set(),cust={},cloud,assets,items=[],state='Cargando tus fotos y pósters…';
+const req=r=>new Promise((o,k)=>{r.onsuccess=()=>o(r.result);r.onerror=()=>k(r.error)});
+const all=async()=>items;
+const months=[];const ks=Object.keys(by).sort();if(!ks.length)ks.push(new Date().toISOString().slice(0,10));
+let [y,mo]=ks[ks.length-1].split('-').map(Number);mo--;
+for(let d=new Date(ks[0].slice(0,7)+'-01T12:00');d<=new Date(y,mo,28);d.setMonth(d.getMonth()+1))months.push([d.getFullYear(),d.getMonth()]);
+const name=(y,m)=>new Date(y,m,1).toLocaleDateString('es-ES',{month:'long',year:'numeric'});
+months.forEach(([a,b],i)=>{const n=D.filter(f=>f.d.startsWith(a+'-'+String(b+1).padStart(2,'0'))).length;$('m').add(new Option(name(a,b)+' ('+n+')',i))});
+let i=months.length-1;
+function draw(){[y,mo]=months[i];$('t').textContent=name(y,mo);$('m').value=i;$('a').disabled=!i;$('n').disabled=i==months.length-1;
+const g=$('g');g.textContent='';'LMXJVSD'.split('').forEach(l=>g.append(E('b',0,l)));
+for(let k=(new Date(y,mo,1).getDay()+6)%7;k--;)g.append(E('div'));
+let tot=0;for(let d=1;d<=new Date(y,mo+1,0).getDate();d++){const key=[y,String(mo+1).padStart(2,'0'),String(d).padStart(2,'0')].join('-'),fs=by[key]||[];tot+=fs.length;
+const b=E('button','d'+(fs.length?'':' v')),s=E('small');s.append(E('span',0,d),E('span',0,(has.has(key)?'📷':'')+(fs.length>1?' +'+(fs.length-1):'')));b.append(s);
+if(fs.length){const w=E('div','pw');w.append(poster(fs[0]));b.append(w)}
+b.setAttribute('aria-label',d+': '+(fs.map(f=>f.n).join(', ')||'sin películas'));b.onclick=()=>open(key);g.append(b)}
+$('c').textContent=tot+(tot==1?' película':' películas')+' este mes, '+D.length+' visionados en tu diario'}
+async function open(key){const x=$('x');x.textContent='';const close=E('button',0,'Cerrar');close.onclick=()=>x.close();
+x.append(close,E('h2',0,new Date(key+'T12:00').toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'})));
+(by[key]||[]).forEach(f=>{const r=E('div','f'),t=E('div');t.append(E('b',0,f.n+' ('+f.y+')'),E('p',0,(f.r?'★'.repeat(Math.floor(f.r))+(f.r%1?'½':''):'Sin nota')+(f.re?', revisionado':'')));if(f.v)t.append(E('p','mut',f.v));const film=f.n+'|'+f.y,old=async()=>{for(const p of (await all()).filter(p=>p.film==film))await drop(p)};
+const link=(text,url)=>{const l=E('a',0,text);l.href=url;l.target='_blank';l.rel='noopener';l.style.cssText='display:block;color:var(--acc);margin:6px 0';t.append(l)};
+link('Escuchar banda sonora en Spotify','https://open.spotify.com/search/'+encodeURIComponent(f.n+' soundtrack')+'/albums');if(/^https:\/\//.test(f.u))link('Ver ficha en Letterboxd',f.u);
+if(assets)t.append(picker(cust[film]?'Cambiar póster':'Poner mi póster',false,async([file])=>{try{const blob=await shrink(file,900),prev=items.filter(p=>p.film==film);await add({film,blob});for(const p of prev)await drop(p);await marks();open(key)}catch(e){t.append(E('p',0,'No se pudo guardar el póster. Prueba con JPG o PNG.'))}}));
+if(assets&&cust[film]){const q=E('button',0,'Quitar póster');q.onclick=async()=>{await old();await marks();open(key)};t.append(q)}
+r.append(poster(f),t);r.firstChild.onclick=()=>ambient(f);x.append(r)});
+const msg=E('p','mut'),ph=E('div','ph');
+const up=picker('Añadir fotos',true,async files=>{for(const file of files){try{await add({day:key,blob:await shrink(file,1400)})}catch(e){msg.textContent='No se pudo guardar '+file.name+'. Prueba con JPG o PNG.';return}}await marks();open(key)});
+if(assets)x.append(up);else msg.textContent=state;x.append(msg,ph);
+(await all()).filter(p=>p.day==key).forEach(p=>{const w=E('div'),im=E('img'),del=E('button',0,'Quitar foto');im.src=p.src;im.alt='Recuerdo del '+key;let sure;
+del.onclick=async()=>{if(!sure){sure=1;del.textContent='Confirmar';return}await drop(p);await marks();open(key)};w.append(im);if(assets)w.append(del);ph.append(w)});
+if(!x.open)x.showModal();ambient((by[key]||[])[0])}
+async function marks(){const a=await all();has=new Set(a.filter(p=>p.day).map(p=>p.day));cust={};a.forEach(p=>{if(p.film)cust[p.film]=p.src});draw()}
+$('a').onclick=()=>{i--;draw()};$('n').onclick=()=>{i++;draw()};$('m').onchange=e=>{i=+e.target.value;draw()};
+draw();
+async function start(){try{cloud=await claude.use('db');if(!cloud)throw 0;const q=await cloud.collection('media').get();items=q.docs.map(d=>{const v=d.data();return{...v,src:'/_blob/'+v.asset}});state='';assets=await claude.use('assets');await marks();if(assets)await migrate()}catch(e){state='No se pueden cargar las fotos de la nube. Recarga la página e inicia sesión.'}}
+async function migrate(){try{const r=indexedDB.open('cine',1);r.onupgradeneeded=()=>r.result.createObjectStore('f',{keyPath:'id',autoIncrement:true});const db=await req(r),st=()=>db.transaction('f','readwrite').objectStore('f');
+for(const p of await req(st().getAll())){const b=p.src.split(',')[1],blob=new Blob([Uint8Array.from(atob(b),c=>c.charCodeAt(0))],{type:'image/jpeg'});if(!(p.film&&items.some(q=>q.film==p.film)))await add(p.film?{film:p.film,blob}:{day:p.day,blob});await req(st().delete(p.id))}await marks()}catch(e){}}
+let idb;const st=()=>idb.transaction('f','readwrite').objectStore('f');
+add=async({blob,...p})=>{const src=await new Promise(o=>{const r=new FileReader();r.onload=()=>o(r.result);r.readAsDataURL(blob)});const row={...p,src};row.id=await req(st().add(row));items.push(row)};
+drop=async p=>{await req(st().delete(p.id));items=items.filter(q=>q!==p)};
+(async()=>{try{const r=indexedDB.open('cine-web',1);r.onupgradeneeded=()=>r.result.createObjectStore('f',{keyPath:'id',autoIncrement:true});idb=await req(r);items=await req(st().getAll());state='';assets=true;await marks()}catch(e){state='Este navegador no permite guardar fotos.'}})();
+function csv(t){const R=[];let r=[],c='',q=false;t=t.replace(/^\uFEFF/,'');for(let k=0;k<t.length;k++){const h=t[k];if(q){if(h!='"')c+=h;else if(t[k+1]=='"'){c+='"';k++}else q=false}else if(h=='"')q=true;else if(h==','){r.push(c);c=''}else if(h=='\n'){r.push(c);R.push(r);r=[];c=''}else if(h!='\r')c+=h}if(c||r.length){r.push(c);R.push(r)}
+const [head,...rows]=R;return rows.map(x=>Object.fromEntries((head||[]).map((n,k)=>[n,x[k]||''])))}
+$('imp').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{let diary,reviews='';if(/\.zip$/i.test(file.name)){const z=await JSZip.loadAsync(file);diary=await z.file('diary.csv').async('string');if(z.file('reviews.csv'))reviews=await z.file('reviews.csv').async('string')}else diary=await file.text();
+const rv={};if(reviews)csv(reviews).forEach(r=>rv[r.Name+r.Year+r['Watched Date']]=r.Review);
+const rows=csv(diary).filter(r=>r.Name&&/^\d{4}-\d\d-\d\d$/.test(r['Watched Date'])).map(r=>({u:r['Letterboxd URI'],n:r.Name,y:r.Year,d:r['Watched Date'],r:Math.min(5,Math.max(0,+r.Rating||0)),re:!!r.Rewatch,v:rv[r.Name+r.Year+r['Watched Date']]||''}));
+if(!rows.length)throw 0;localStorage.setItem('diario',JSON.stringify(rows));location.reload()}catch(x){$('err').textContent='No he podido leer el diario. Usa el ZIP de Letterboxd o diary.csv.'}e.target.value=''};
+if(D.length)$('intro').hidden=true;
+async function sync(){try{if(new URLSearchParams(location.search).has('yo'))localStorage.setItem('yo','1');if(!localStorage.getItem('yo'))return;
+const r=await fetch('https://raw.githubusercontent.com/cabecxblender-glitch/Calendario-Cine/main/rss.json',{cache:'no-store'});if(!r.ok)return;
+const key=f=>f.n+'|'+f.y+'|'+f.d,seen=new Set(D.map(key)),news=(await r.json()).filter(f=>!seen.has(key(f)));
+if(news.length){localStorage.setItem('diario',JSON.stringify(D.concat(news)));location.reload()}}catch(e){}}
+sync();
+posters();
+</script><div id="hov" aria-hidden="true" style="position:fixed;top:0;bottom:0;left:max(10px,calc(50% - 545px));right:max(10px,calc(50% - 545px));z-index:-1;pointer-events:none;opacity:0;transition:opacity .4s;background-position:center;background-size:cover"></div>
+<script>
+(()=>{const cache={},layer=$('hov');let current='';
+async function backdrop(f){const k=f.n+'|'+f.y;if(k in cache)return cache[k];
+for(const year of ['&primary_release_year='+encodeURIComponent(f.y),'']){const r=await fetch('https://api.themoviedb.org/3/search/movie?api_key='+TMDB_KEY+'&query='+encodeURIComponent(f.n)+year);if(!r.ok)return '';const m=(await r.json()).results[0];if(m)return cache[k]=m.backdrop_path||''}return cache[k]=''}
+$('g').addEventListener('pointerover',async e=>{if(e.pointerType!='mouse')return;const po=e.target.closest('button.d')?.querySelector('.po'),f=po&&D.find(x=>x.n==po.title);
+if(!f){current='';layer.style.opacity=0;return}current=f.n;try{const path=await backdrop(f);if(!path||current!=f.n)return;
+layer.style.backgroundImage='linear-gradient(#0007,#000a),url("https://image.tmdb.org/t/p/w1280'+path+'")';layer.style.opacity=1}catch(x){}});
+$('g').addEventListener('pointerleave',()=>{current='';layer.style.opacity=0})})();
+</script></body></html>

@@ -20,6 +20,22 @@ dialog h2{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:2
 .f>.po{box-shadow:0 8px 20px #0009}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<style>
+html:root{--bg:#0b0909;--card:#1c1615;--line:#3a2b27}
+html{background:#0b0909}
+html body{background:transparent}
+body::before,body::after{content:"";position:fixed;left:0;right:0;pointer-events:none;z-index:-1}
+/* telones y luz de la pantalla */
+body::before{top:0;bottom:0;background:
+ linear-gradient(90deg,transparent max(10px,calc(50% - 545px)),#0b0909 0,#0b0909 calc(100% - max(10px,calc(50% - 545px))),transparent 0) ,
+ repeating-linear-gradient(90deg,#3d0508 0,#9c1620 22px,#5a090f 38px,#2a0305 52px);
+ box-shadow:inset 0 0 120px 30px #000}
+/* butacas */
+body::after{bottom:0;height:92px;opacity:.9;background:
+ radial-gradient(ellipse 26px 34px at 50% 100%,#7d1119 96%,transparent) 0 100%/64px 62px repeat-x,
+ radial-gradient(ellipse 22px 30px at 50% 100%,#4a090e 96%,transparent) 32px calc(100% - 42px)/56px 50px repeat-x}
+main{position:relative;padding-bottom:130px;background:radial-gradient(ellipse 60% 380px at 50% 0,#fff1d02e,transparent)}
+</style>
 <head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mi calendario de cine</title>

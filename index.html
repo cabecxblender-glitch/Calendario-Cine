@@ -1,4 +1,26 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8">
+<!doctype html><html lang="es"><style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
+html:root{--bg:#100b0f;--card:#1f171d;--ink:#f7efe4;--mut:#b7a6ab;--acc:#ffc65c;--line:#3b2a33;color-scheme:dark}
+body{background:radial-gradient(ellipse 90% 420px at 50% 0,#6b1426 0,transparent 100%) no-repeat,var(--bg);min-height:100vh}
+main{max-width:1080px}
+h1{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:clamp(2.4rem,8vw,4.8rem);letter-spacing:.04em;text-transform:uppercase;text-align:center;color:var(--acc);text-shadow:0 0 28px #ffb23c66}
+#c,#intro,main>p{text-align:center}
+nav{justify-content:center}
+button,select,label.btn{border-radius:99px;padding:8px 18px;transition:.2s}
+button:not(.d):not(:disabled):hover,label.btn:hover{background:var(--acc);color:#1b1014;border-color:var(--acc)}
+.g{gap:clamp(3px,1vw,10px)}
+.g>b{font-family:"Bebas Neue",Impact,sans-serif;font-size:1.3rem;letter-spacing:.1em;color:var(--acc);border-bottom:2px dotted var(--line)}
+button.d{border-radius:10px;padding:4px;transition:transform .2s,box-shadow .2s}
+button.d:not(.v):hover{transform:translateY(-5px) scale(1.04);box-shadow:0 12px 26px #000c,0 0 0 2px var(--acc);position:relative;z-index:2}
+.d.v{background:#ffffff08;border-color:transparent}
+.d small{color:var(--mut);padding:0 2px 2px}
+.po{border-radius:7px}
+dialog{border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 24px 70px #000c}
+dialog h2{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:2rem;letter-spacing:.04em;color:var(--acc)}
+.f>.po{box-shadow:0 8px 20px #0009}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mi calendario de cine</title>
 <meta name="claude:search" content="Calendario de películas vistas, a partir de un diario de cine. Se navega por meses, se abre cada día para ver notas y reseñas y se añaden fotos de recuerdo. Cada película tiene un póster tipográfico propio.">

@@ -94,7 +94,7 @@ let D=[];try{D=JSON.parse(localStorage.getItem('diario'))||[]}catch(e){}
 const $=i=>document.getElementById(i),E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const by={};D.forEach(f=>(by[f.d]=by[f.d]||[]).push(f));
 // Pega entre las comillas tu clave de API de TMDB (la corta, "API Key")
-const TMDB_KEY='57ea64134a33eca9c67150e241ebd242';
+const TMDB_KEY='https://tmdb-calendario.cabecx-blender.workers.dev/';
 let tm={};try{tm=JSON.parse(localStorage.getItem('tmdb'))||{}}catch(e){}
 async function posters(){if(!TMDB_KEY||TMDB_KEY.length<10)return;let n=0;for(const f of D){const k=f.n+'|'+f.y;if(k in tm)continue;try{let path='';for(const year of ['&primary_release_year='+encodeURIComponent(f.y),'']){const r=await fetch('https://api.themoviedb.org/3/search/movie?api_key='+TMDB_KEY+'&query='+encodeURIComponent(f.n)+year);if(!r.ok)throw r.status;path=(await r.json()).results[0]?.poster_path||'';if(path)break}tm[k]=path}catch(e){$('err').textContent='No se han podido cargar los pósters de TMDB. Revisa la clave y la conexión.';break}if(++n%8==0)draw()}try{localStorage.setItem('tmdb',JSON.stringify(tm))}catch(e){}draw()}
 let ambN=0;

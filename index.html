@@ -114,5 +114,10 @@ const rv={};if(reviews)csv(reviews).forEach(r=>rv[r.Name+r.Year+r['Watched Date'
 const rows=csv(diary).filter(r=>r.Name&&/^\d{4}-\d\d-\d\d$/.test(r['Watched Date'])).map(r=>({u:r['Letterboxd URI'],n:r.Name,y:r.Year,d:r['Watched Date'],r:Math.min(5,Math.max(0,+r.Rating||0)),re:!!r.Rewatch,v:rv[r.Name+r.Year+r['Watched Date']]||''}));
 if(!rows.length)throw 0;localStorage.setItem('diario',JSON.stringify(rows));location.reload()}catch(x){$('err').textContent='No he podido leer el diario. Usa el ZIP de Letterboxd o diary.csv.'}e.target.value=''};
 if(D.length)$('intro').hidden=true;
+async function sync(){try{if(new URLSearchParams(location.search).has('yo'))localStorage.setItem('yo','1');if(!localStorage.getItem('yo'))return;
+const r=await fetch('https://raw.githubusercontent.com/cabecxblender-glitch/Calendario-Cine/main/rss.json',{cache:'no-store'});if(!r.ok)return;
+const key=f=>f.n+'|'+f.y+'|'+f.d,seen=new Set(D.map(key)),news=(await r.json()).filter(f=>!seen.has(key(f)));
+if(news.length){localStorage.setItem('diario',JSON.stringify(D.concat(news)));location.reload()}}catch(e){}}
+sync();
 posters();
 </script></body></html>
